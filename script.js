@@ -3,6 +3,59 @@ const API_KEY = "WZLHkV6aLcyT6hcU85Y2fbQ9kibjGSIO5MGzxuJN";
 const URL_BASE = "https://api.nasa.gov/planetary/apod";
 
 
+const dateInput = document.getElementById("date-input");
+const searchBtn = document.getElementById("search-btn");
+const statusMessage = document.getElementById("status-message");
+
+const today = new Date().toISOString().split("T")[0];
+
+// dateInput.max = today;
+
+searchBtn.addEventListener("click", () => {
+    const selectedDate = dateInput.value;
+
+    statusMessage.textContent = "";
+
+    if (!selectedDate) {
+        statusMessage.textContent = "Por favor, selecciona una fecha.";
+        statusMessage.style.color = "red";
+        return;
+    }
+
+    if (selectedDate > today) {
+        statusMessage.textContent = "La fecha seleccionada no está disponible aún.";
+        statusMessage.style.color = "red";
+        return;
+    }
+
+    fetchApodByDate(selectedDate);
+});
+
+async function fetchApodByDate(date) {
+    statusMessage.textContent = "Buscando imagen...";
+    statusMessage.style.color = "blue";
+
+    const url = `${URL_BASE}?api_key=${API_KEY}&date=${date}`;
+
+    try {
+        const response = await fetch(url);
+        
+        if (!response.ok) {
+            throw new Error("No se pudo obtener la información para esta fecha.");
+        }
+
+    const data = await response.json();
+
+    statusMessage.textContent = "";
+
+    console.log("Datos de la APOD:", data);
+
+    } catch (error) {
+        console.error("Error:", error);
+        statusMessage.textContent = "Hubo un error al cargar la APOD de esta fecha.";
+        statusMessage.style.color = "red";
+    }
+}
 const inputFecha = document.getElementById("date-input");
 const btnBuscar = document.getElementById("search-btn");
 const statusMessage = document.getElementById("status-message");
