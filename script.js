@@ -209,6 +209,7 @@ function renderizarFavoritos() {
 
 		itemDiv.innerHTML = `
             <img src="${imgSrc}" alt="${fav.title}">
+            <p class="fav-date">${fav.date}</p>
             <h4 title="${fav.title}">${fav.title}</h4>
             <button class="btn-remove" data-date="${fav.date}">Eliminar</button>
         `;

@@ -1,5 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@300;400;600&display=swap');
 
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
 h1 {
 	font-family: 'Orbitron', sans-serif;
 	letter-spacing: 2px;
@@ -111,8 +117,32 @@ input[type='date']:focus {
 	font-size: 0.95rem;
 }
 
-.card,
 .fav-item {
+	background: #ffffff;
+	border: 1px solid #e2e8f0;
+	border-radius: 12px;
+	padding: 20px;
+	margin-top: 20px;
+	box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+
+	/* AGREGAR ESTAS LÍNEAS */
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.fav-item img {
+	width: 100%;
+	height: 200px; /* Ajusta la altura que prefieras */
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.fav-item .btn-remove {
+	margin-top: auto;
+}
+
+.card {
 	background: #ffffff;
 	border: 1px solid #e2e8f0;
 	border-radius: 12px;
@@ -172,10 +202,10 @@ iframe {
 	border-top: 1px solid #e2e8f0;
 	padding-top: 20px;
 }
-
 .fav-grid {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
 	gap: 15px;
 	margin-top: 15px;
+	align-items: stretch; /* AGREGAR ESTA LÍNEA */
 }
