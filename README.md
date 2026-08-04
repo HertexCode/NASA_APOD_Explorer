@@ -2,6 +2,9 @@
 
 Una aplicación web rápida y sencilla para consultar la **Imagen Astronómica del Día (APOD)** de la NASA, explorar imágenes de días anteriores y guardar tus favoritas.
 
+<img width="956" height="650" alt="image" src="https://github.com/user-attachments/assets/1957957c-f24b-47f4-a4bb-f068440d2c5b" />
+
+
 **Demo en vivo:** [https://neteumbra.github.io/Api-NASA/](https://neteumbra.github.io/Api-NASA/)
 
 ---
