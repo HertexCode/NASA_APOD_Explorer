@@ -89,7 +89,7 @@ async function buscarImagenDelDia() {
 	mostrarMensaje('Cargando...');
 
 	try {
-		const url = `${URL_BASE}?api_key=${API_KEY}&date=${fechaSeleccionada}`;
+		const url = `${URL_BASE}?api_key=${API_KEY}&date=${fechaSeleccionada}&thumbs=true`;
 		const respuesta = await fetch(url);
 
 		if (!respuesta.ok) {
@@ -97,7 +97,7 @@ async function buscarImagenDelDia() {
 		}
 
 		const datos = await respuesta.json();
-		apodActual = datos; // la guardamos para el botón de favoritos
+		apodActual = datos; // la guardamos para el  de favoritos
 		mostrarResultado(datos);
 		mostrarMensaje('');
 	} catch (error) {
@@ -122,11 +122,31 @@ function mostrarResultado(datos) {
 		img.alt = datos.title;
 		mediaBox.appendChild(img);
 	} else if (datos.media_type === 'video') {
-		const iframe = document.createElement('iframe');
-		iframe.src = datos.url;
-		iframe.setAttribute('frameborder', '0');
-		iframe.setAttribute('allowfullscreen', 'true');
-		mediaBox.appendChild(iframe);
+		// Si la URL termina en .mp4 o parece un video directo
+		if (datos.url && datos.url.match(/\.mp4$/i)) {
+			const video = document.createElement('video');
+			video.width = 640;
+			video.height = 360;
+			video.controls = true;
+			video.autoplay = false;
+			video.muted = true;
+			video.playsInline = true;
+
+			const source = document.createElement('source');
+			source.src = datos.url;
+			source.type = 'video/mp4';
+
+			video.appendChild(source);
+			mediaBox.appendChild(video);
+		} else {
+			const iframe = document.createElement('iframe');
+			iframe.width = 640;
+			iframe.height = 360;
+			iframe.src = datos.url;
+			iframe.setAttribute('frameborder', '0');
+			iframe.setAttribute('allowfullscreen', 'true');
+			mediaBox.appendChild(iframe);
+		}
 	}
 
 	apodContainer.style.display = 'block';
@@ -166,10 +186,8 @@ function guardarEnFavoritos() {
 	const nuevoFavorito = {
 		date: apodActual.date,
 		title: apodActual.title,
-		url:
-			apodActual.media_type === 'image'
-				? apodActual.hdurl || apodActual.url
-				: apodActual.thumbnail_url || apodActual.url,
+		url: apodActual.hdurl || apodActual.url,
+		thumbnail_url: apodActual.thumbnail_url || null,
 		media_type: apodActual.media_type,
 	};
 
@@ -205,14 +223,23 @@ function renderizarFavoritos() {
 		const itemDiv = document.createElement('div');
 		itemDiv.className = 'fav-item';
 
-		const imgSrc = fav.url;
+		let mediaHTML = '';
+
+		if (fav.thumbnail_url || fav.media_type === 'image') {
+			const imgSrc = fav.thumbnail_url || fav.url;
+			mediaHTML = `<img src="${imgSrc}" alt="${fav.title}">`;
+		} else if (fav.media_type === 'video' && fav.url.match(/\.mp4$/i)) {
+			mediaHTML = `<video src="${fav.url}" autoplay loop muted playsinline></video>`;
+		} else {
+			mediaHTML = `<iframe src="${fav.url}" frameborder="0" allowfullscreen></iframe>`;
+		}
 
 		itemDiv.innerHTML = `
-            <img src="${imgSrc}" alt="${fav.title}">
-            <p class="fav-date">${fav.date}</p>
-            <h4 title="${fav.title}">${fav.title}</h4>
-            <button class="btn-remove" data-date="${fav.date}">Eliminar</button>
-        `;
+        ${mediaHTML}
+        <p class="fav-date">${fav.date}</p>
+        <h4 title="${fav.title}">${fav.title}</h4>
+        <button class="btn-remove" data-date="${fav.date}">Eliminar</button>
+    `;
 
 		fragmento.appendChild(itemDiv);
 	});
