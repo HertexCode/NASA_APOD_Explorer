@@ -1,9 +1,40 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>NASA - APOD Explorer</title>
 	</head>
-	<body></body>
+	<body>
+		<div class="container">
+			<header>
+				<h1>NASA - APOD Explorer</h1>
+				<p>Astronomy picture of the Day</p>
+			</header>
+
+			<div class="controls">
+				<input type="date" id="date-input" />
+				<button id="search-btn">fecha</button>
+			</div>
+
+			<div id="status-message"></div>
+
+			<main id="apod-container" class="card" style="display: none">
+				<div class="media-container" id="media-box"></div>
+				<div class="card-content">
+					<h2 class="card-title" id="title"></h2>
+					<p class="card-date" id="date"></p>
+					<p class="card-explanation" id="explanation"></p>
+					<button id="add-fav-btn" class="fav-btn">
+						Guardar en Favoritos
+					</button>
+				</div>
+			</main>
+
+			<section class="favorites-section">
+				<h2>favoritos</h2>
+				<div class="fav-grid" id="fav-grid"></div>
+			</section>
+		</div>
+	</body>
 </html>
