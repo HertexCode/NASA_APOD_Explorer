@@ -1,5 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Space+Grotesk:wght@300;400;600&display=swap');
+
+h1 {
+	font-family: 'Orbitron', sans-serif;
+	letter-spacing: 2px;
+}
+
+body,
+p,
+input,
+button {
+	font-family: 'Space Grotesk', sans-serif;
+}
+
+h2 {
+	font-family: 'Orbitron', sans-serif;
+	letter-spacing: 2px;
+}
+
 body {
-	background-image: url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop');
+	background-image:
+		linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.9)),
+		url('https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1920&auto=format&fit=crop');
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -22,13 +43,14 @@ main {
 	padding: 30px;
 	border-radius: 16px;
 	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-	backdrop-filter: blur(5px);
+	backdrop-filter: blur(15px);
 }
 
 header h1,
 .favorites-section h2 {
 	color: #6d28d9;
 	text-align: center;
+	font-size: 3rem;
 }
 
 header h2 {
@@ -125,8 +147,8 @@ iframe {
 }
 
 .fav-btn {
-	background: #f3e8ff;
-	color: #6d28d9;
+	background: #7c3aed;
+	color: #ffffff;
 	border: 1px solid #d8b4fe;
 	padding: 8px 14px;
 	border-radius: 6px;
@@ -139,8 +161,10 @@ iframe {
 }
 
 .fav-btn:hover {
-	background: #7c3aed;
-	color: #ffffff;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+	background: #f3e8ff;
+	color: #6d28d9;
 }
 
 .favorites-section {
