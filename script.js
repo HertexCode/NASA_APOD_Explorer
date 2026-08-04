@@ -1,12 +1,16 @@
 // ---- Configuración de la API ----
 const API_KEY = "WZLHkV6aLcyT6hcU85Y2fbQ9kibjGSIO5MGzxuJN";
 const URL_BASE = "https://api.nasa.gov/planetary/apod";
-
-
+const inputFecha = document.getElementById("date-input");
+const btnBuscar = document.getElementById("search-btn");
+const statusMessage = document.getElementById("status-message");
+const apodContainer = document.getElementById("apod-container");
+const mediaBox = document.getElementById("media-box");
+const titulo = document.getElementById("title");
+const fecha = document.getElementById("date");
+const explicacion = document.getElementById("explanation");
 const dateInput = document.getElementById("date-input");
 const searchBtn = document.getElementById("search-btn");
-const statusMessage = document.getElementById("status-message");
-
 const today = new Date().toISOString().split("T")[0];
 
 // dateInput.max = today;
@@ -39,16 +43,16 @@ async function fetchApodByDate(date) {
 
     try {
         const response = await fetch(url);
-        
+
         if (!response.ok) {
             throw new Error("No se pudo obtener la información para esta fecha.");
         }
 
-    const data = await response.json();
+        const data = await response.json();
 
-    statusMessage.textContent = "";
+        statusMessage.textContent = "";
 
-    console.log("Datos de la APOD:", data);
+        console.log("Datos de la APOD:", data);
 
     } catch (error) {
         console.error("Error:", error);
@@ -56,15 +60,7 @@ async function fetchApodByDate(date) {
         statusMessage.style.color = "red";
     }
 }
-const inputFecha = document.getElementById("date-input");
-const btnBuscar = document.getElementById("search-btn");
-const statusMessage = document.getElementById("status-message");
 
-const apodContainer = document.getElementById("apod-container");
-const mediaBox = document.getElementById("media-box");
-const titulo = document.getElementById("title");
-const fecha = document.getElementById("date");
-const explicacion = document.getElementById("explanation");
 
 
 
@@ -122,7 +118,7 @@ function mostrarResultado(datos) {
     explicacion.textContent = datos.explanation;
 
     mediaBox.innerHTML = "";
-    
+
     const img = document.createElement("img");
     img.src = datos.hdurl || datos.url;
     img.alt = datos.title;
