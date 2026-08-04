@@ -221,3 +221,4 @@ function renderizarFavoritos() {
 
 addFavBtn.addEventListener('click', guardarEnFavoritos);
 renderizarFavoritos();
+buscarImagenDelDia();
