@@ -1,26 +1,30 @@
 # NASA APOD Explorer
 
-Una aplicación web rápida y sencilla para consultar la **Imagen Astronómica del Día (APOD)** de la NASA, explorar imágenes de días anteriores y guardar tus favoritas.
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![NASA API](https://img.shields.io/badge/NASA_API-0B3D91?style=for-the-badge&logo=nasa&logoColor=white)
 
-<img width="956" height="650" alt="image" src="https://github.com/user-attachments/assets/1957957c-f24b-47f4-a4bb-f068440d2c5b" />
+A fast and simple web application to browse NASA's **Astronomy Picture of the Day (APOD)**, explore historical images from past dates, and save your favorites.
 
+<img width="956" height="650" alt="NASA APOD Explorer Preview" src="https://github.com/user-attachments/assets/1957957c-f24b-47f4-a4bb-f068440d2c5b" />
 
-**Demo en vivo:** [https://neteumbra.github.io/Api-NASA/](https://neteumbra.github.io/Api-NASA/)
+[![TRY APP NOW](https://img.shields.io/badge/CLICK_HERE-TRY_APP_NOW-FF4500?style=for-the-badge&logo=githubpages&logoColor=white)](https://neteumbra.github.io/Api-NASA/)
 
 ---
 
-## Tecnologías
+## Tech Stack
 
 * **API:** [NASA Open APIs (APOD)](https://api.nasa.gov/)
 
-## Características
+## Features
 
-* **Imagen del Día:** Visualiza la imagen o video astronómico destacado del día de hoy.
-* **Búsqueda por fecha:** Explora el archivo histórico seleccionando cualquier fecha.
-* **Favoritos:** Guarda tus imágenes preferidas en el almacenamiento local (`localStorage`) para consultarlas cuando quieras.
-* **Diseño Responsive:** Adaptado para pantallas móviles y de escritorio.
+* **Picture of the Day:** View today's featured astronomy image or video.
+* **Date Picker Search:** Explore historical archives by selecting any past date.
+* **Favorites:** Save your favorite images to `localStorage` for quick access anytime.
+* **Responsive Design:** Optimized for mobile and desktop screens.
 
-## Integrantes
+## Team Members
 
 * [@neteumbra](https://github.com/neteumbra)
 * [@SantiagoCastrillonR](https://github.com/SantiagoCastrillonR)
