@@ -9,7 +9,7 @@ A fast and simple web application to browse NASA's **Astronomy Picture of the Da
 
 <img width="956" height="650" alt="NASA APOD Explorer Preview" src="https://github.com/user-attachments/assets/1957957c-f24b-47f4-a4bb-f068440d2c5b" />
 
-[![TRY APP NOW](https://img.shields.io/badge/CLICK_HERE-TRY_APP_NOW-FF4500?style=for-the-badge&logo=githubpages&logoColor=white)](https://neteumbra.github.io/Api-NASA/)
+[![TRY APP NOW](https://img.shields.io/badge/CLICK_HERE-TRY_APP_NOW-FF4500?style=for-the-badge&logo=githubpages&logoColor=white)](https://neteumbra.github.io/NASA_APOD_Explorer/)
 
 ---
 
